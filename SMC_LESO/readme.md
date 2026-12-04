@@ -15,9 +15,9 @@
 - 角度：`rad`（**必须是连续展开角度，无 $\pm\pi$ 跳变**）
 - 角速度：`rad/s`；角加速度：`rad/s^2`
 - 转动惯量：`kg·m^2`；阻尼系数：`N·m·s/rad`；力矩：`N·m`；步长：`s`
-- 误差方向：$e = \theta - \theta_r$，$\dot{e} = \omega - \omega_r$
+- 误差方向： $e = \theta - \theta_r$ ， $\dot{e} = \omega - \omega_r$
 
-## 快速接入（定基座单轴）
+## 快速接入
 
 ```cpp
 #include "SMC_LESO/smc_leso.h"
@@ -60,7 +60,7 @@ fb.use_applied_torque_prev = true;
 float torque_nm = yaw_ctrl.Tick(ref, fb, dt_s);
 ```
 
-## 调用侧 $(-\pi, \pi]$ 角度展开示例
+## 调用侧角度展开示例
 
 若底层传感器仅输出卷绕在 $(-\pi, \pi]$ 的角度，在调用 `Tick()` 前做一次轻量展开即可（保证连续角度同时喂给 SMC 和 LESO）：
 

@@ -13,7 +13,7 @@ Actual axis motion minus the Reference Trajectory: $e = \theta - \theta_r$ and $
 _Avoid_: Control error ($r - y$), residual
 
 **Sliding Surface**:
-The scalar error manifold $s(e, \dot{e})$—linear ($s = \dot{e} + c e$) or terminal ($s = \dot{e} + c|e|^{q/p}\operatorname{sgn}(e)$)—toward which the SMC reaching law drives system trajectories.
+The scalar error manifold $s(e, \dot{e})$ — linear ( $s = \dot{e} + c e$ ) or terminal ( $s = \dot{e} + c |e|^{q/p} \operatorname{sgn}(e)$ ) — toward which the SMC reaching law drives system trajectories.
 _Avoid_: Switching signal, tracking error
 
 **Boundary Layer**:
