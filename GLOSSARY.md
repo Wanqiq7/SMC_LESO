@@ -13,11 +13,11 @@ Actual axis motion minus the Reference Trajectory: $e = \theta - \theta_r$ and $
 _Avoid_: Control error ($r - y$), residual
 
 **Sliding Surface**:
-The scalar error manifold $s(e, \dot{e})$ — linear ( $s = \dot{e} + c e$ ) or terminal ( $s = \dot{e} + c |e|^{q/p} \operatorname{sgn}(e)$ ) — toward which the SMC reaching law drives system trajectories.
+The scalar error manifold $s(e, \dot{e})$ — linear ( $s = \dot{e} + c e$ ) or terminal ( $s = \dot{e} + c |e|^{q/p} \mathrm{sgn}(e)$ ) — toward which the SMC reaching law drives system trajectories.
 _Avoid_: Switching signal, tracking error
 
 **Boundary Layer**:
-The half-width $\phi$ around the Sliding Surface where the discontinuous sign function is replaced by a linear saturation ramp $\operatorname{sat}(s/\phi)$ to suppress chattering.
+The half-width $\phi$ around the Sliding Surface where the discontinuous sign function is replaced by a linear saturation ramp $\mathrm{sat}(s/\phi)$ to suppress chattering.
 _Avoid_: Deadband, error deadband
 
 **Terminal Switch Threshold**:

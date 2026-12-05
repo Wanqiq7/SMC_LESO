@@ -1,6 +1,6 @@
 # 单轴 SMC + LESO 控制器
 
-面向云台与单轴旋转伺服系统的**滑模控制（SMC / FTSMC）+ 三阶离散线性扩张状态观测器（LESO）**算法库与数学推导。采用严格 **SI 国际单位制**、**零硬件与框架依赖（仅 `<cmath>`）**，核心模块解耦为独立 `SMC`、独立 `LESO` 与组合封装 `SMC_LESO`，配套宿主单元测试与闭环消融基准。
+面向云台与单轴旋转伺服系统的 **滑模控制（SMC / FTSMC）+ 三阶离散线性扩张状态观测器（LESO）** 算法库与数学推导。采用严格 **SI 国际单位制**、**零硬件与框架依赖（仅 `<cmath>`）**，核心模块解耦为独立 `SMC`、独立 `LESO` 与组合封装 `SMC_LESO`，配套宿主单元测试与闭环消融基准。
 
 核心领域术语约定见 [GLOSSARY.md](GLOSSARY.md)。
 
@@ -48,7 +48,7 @@ $$
 J_0 \ddot{\theta} = \tau - \underbrace{\Bigl(B_0 \omega_f + \tau_{c,0} \tanh\left(\frac{\omega_f}{v_c}\right)\Bigr)}_{\tau_{\mathrm{drag}}(\omega_f)} - \ell_{\mathrm{known}} + d_{\mathrm{res}}
 $$
 
-其中**残余扰动力矩（Residual Disturbance）**为：
+其中 **残余扰动力矩（Residual Disturbance）** 为：
 
 $$
 d_{\mathrm{res}} = d_a + (J_0 - J_a)\ddot{\theta} + (B_0 - B_a)\omega_f + \Bigl[\tau_{c,0} \tanh\left(\frac{\omega_f}{v_c}\right) - f_a(\omega_f)\Bigr]
@@ -74,12 +74,12 @@ $$
 e = \theta - \theta_r, \qquad \dot{e} = \omega - \omega_r
 $$
 
-其中 $(\theta_r, \omega_r, \alpha_r)$ 为调用方传入的 SI 参考轨迹， $\omega$ 始终取实测角速度。引入幂次符号函数 $\operatorname{sig}^r(e) = |e|^r \operatorname{sgn}(e)$ ，其中 $r = q/p \in (0, 1)$ 。
+其中 $(\theta_r, \omega_r, \alpha_r)$ 为调用方传入的 SI 参考轨迹， $\omega$ 始终取实测角速度。引入幂次符号函数 $\mathrm{sig}^r(e) = |e|^r \mathrm{sgn}(e)$ ，其中 $r = q/p \in (0, 1)$ 。
 
 **终端滑模区**（启用 FTSMC 且 $|e| \ge e_{\mathrm{switch}}$ ）：
 
 $$
-s = \dot{e} + c \operatorname{sig}^{r}(e), \qquad a_{\mathrm{eq}} = -c r |e|^{r-1}\dot{e}
+s = \dot{e} + c \mathrm{sig}^{r}(e), \qquad a_{\mathrm{eq}} = -c r |e|^{r-1}\dot{e}
 $$
 
 **线性滑模区**（关闭 FTSMC，或启用 FTSMC 且 $|e| \lt e_{\mathrm{switch}}$ ）：
@@ -104,11 +104,11 @@ $$
 采用带边界层饱和函数的指数趋近律：
 
 $$
-\dot{s} = -k s - \epsilon \operatorname{sat}\left(\frac{s}{\phi}\right), \qquad
-\operatorname{sat}(x) =
+\dot{s} = -k s - \epsilon \mathrm{sat}\left(\frac{s}{\phi}\right), \qquad
+\mathrm{sat}(x) =
 \begin{cases}
 x, & |x| \le 1 \\
-\operatorname{sgn}(x), & |x| > 1
+\mathrm{sgn}(x), & |x| > 1
 \end{cases}
 $$
 
@@ -118,7 +118,7 @@ $$
 \tau_{\mathrm{smc}} =
 \begin{cases}
 0, & |e| < e_{\mathrm{eps}} \\
-J_0\Bigl(\alpha_r + a_{\mathrm{eq}} - k s - \epsilon \operatorname{sat}(s/\phi)\Bigr), & |e| \ge e_{\mathrm{eps}}
+J_0\Bigl(\alpha_r + a_{\mathrm{eq}} - k s - \epsilon \mathrm{sat}(s/\phi)\Bigr), & |e| \ge e_{\mathrm{eps}}
 \end{cases}
 $$
 
@@ -132,7 +132,7 @@ $$
 
 取状态向量 $z = [\hat{\theta},\ \hat{\omega},\ \hat{d}_{\mathrm{res}}]^T$ （状态量纲依次为 `rad`、`rad/s`、`N·m`），第三状态直接取**残余扰动力矩（`N·m`）**，与阻尼、负载、执行器限幅保持统一量纲。
 
-按照 Herbst & Madonski (2022) 的零阶保持（ZOH）**当前型观测器（Current Observer / Predictor-Corrector）**形式分三步更新：
+按照 Herbst & Madonski (2022) 的零阶保持（ZOH） **当前型观测器（Current Observer / Predictor-Corrector）** 形式分三步更新：
 
 **步骤 1：首拍同步**
 
@@ -152,18 +152,18 @@ $$
 
 **步骤 3：校正步**
 
-将三重离散极点配置于 $p = e^{-\omega_o h}$ ，令 $q = 1 - p = -\operatorname{expm1}(-\omega_o h)$ 保证小步长数值精度：
+将三重离散极点配置于 $p = e^{-\omega_o h}$ ，令 $q = 1 - p = -\mathrm{expm1}(-\omega_o h)$ 保证小步长数值精度：
 
 $$
 \nu_k = \theta_{m,k} - z^-_{1,k}
 $$
 
 $$
-L_1 = 1 - p^3 = -\operatorname{expm1}(-3\omega_o h), \qquad L_2 = \frac{3q^2(2-q)}{2h}, \qquad L_3 = \frac{J_0 q^3}{h^2}
+L_1 = 1 - p^3 = -\mathrm{expm1}(-3\omega_o h), \qquad L_2 = \frac{3q^2(2-q)}{2h}, \qquad L_3 = \frac{J_0 q^3}{h^2}
 $$
 
 $$
-z_{1,k} = z^-_{1,k} + L_1\nu_k, \qquad z_{2,k} = z^-_{2,k} + L_2\nu_k, \qquad z_{3,k} = \operatorname{clamp}\left(z^-_{3,k} + L_3\nu_k,\ \pm d_{\max}\right)
+z_{1,k} = z^-_{1,k} + L_1\nu_k, \qquad z_{2,k} = z^-_{2,k} + L_2\nu_k, \qquad z_{3,k} = \mathrm{clamp}\left(z^-_{3,k} + L_3\nu_k,\ \pm d_{\max}\right)
 $$
 
 **关键设计权衡说明**：
@@ -177,13 +177,13 @@ $$
 总输出力矩为：
 
 $$
-\tau_{\mathrm{cmd},k} = \operatorname{clamp}\Bigl(\tau_{\mathrm{smc},k} + \tau_{\mathrm{drag}}(\omega_{f,k}) + \ell_{\mathrm{known},k} - g z_{3,k},\ \pm u_{\max}\Bigr)
+\tau_{\mathrm{cmd},k} = \mathrm{clamp}\Bigl(\tau_{\mathrm{smc},k} + \tau_{\mathrm{drag}}(\omega_{f,k}) + \ell_{\mathrm{known},k} - g z_{3,k},\ \pm u_{\max}\Bigr)
 $$
 
 在未饱和、固定滑模分支且边界层外，令 $V = \frac{1}{2}s^2$ ，代入组合控制律可得：
 
 $$
-\dot{s} = -k s - \epsilon \operatorname{sat}(s/\phi) + \frac{d_{\mathrm{res}} - g\hat{d}_{\mathrm{res}}}{J_0}
+\dot{s} = -k s - \epsilon \mathrm{sat}(s/\phi) + \frac{d_{\mathrm{res}} - g\hat{d}_{\mathrm{res}}}{J_0}
 $$
 
 理想滑模到达条件由覆盖总阻力与外扰缩小为覆盖**观测与建模残差**：
